@@ -36,10 +36,10 @@ While the product will be formatted like `Sneakers 19.99EUR` in most relation-fi
 | ^1.0           | ^7.3          | ^6.0           |
 | ^2.0           | ^8.0          | ^10.0          |
 | ^3.0           | ^8.1          | ^11.0          |
-| ^4.0           | ^8.1 / ^8.3   | ^11.0 \|\| ^12.0 |
+| ^4.0           | ^8.1 / ^8.3 / ^8.4 | ^11.0 \|\| ^12.0 \|\| ^2026.1 |
 
 Works with the classic admin UI as well as with Pimcore Studio (via `pimcore/studio-backend-bundle`).
-Pimcore 12 itself requires PHP 8.3 or 8.4.
+Pimcore 12 itself requires PHP 8.3 or 8.4, Pimcore 2026 requires PHP 8.4 or 8.5.
 
 ### Upgrading from 3.x
 
