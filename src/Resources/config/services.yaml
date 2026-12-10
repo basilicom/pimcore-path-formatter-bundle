@@ -14,3 +14,8 @@ services:
 
   Basilicom\PathFormatterBundle\DependencyInjection\BasilicomPathFormatter:
     public: true
+
+  # Short ID for the Formatter field. Like the class ID it ends up in class definitions, so keep it.
+  basilicom_path_formatter:
+    alias: Basilicom\PathFormatterBundle\DependencyInjection\BasilicomPathFormatter
+    public: true

@@ -13,16 +13,16 @@ declare(strict_types=1);
 
 namespace Basilicom\PathFormatterBundle\Formatter;
 
-final readonly class RenderResult
+final class RenderResult
 {
     /**
      * @param array<string, string> $tags  cache tags of every touched element
      * @param array<string, string> $trace placeholder => rendered value
      */
     public function __construct(
-        public string $value,
-        public array $tags = [],
-        public array $trace = [],
+        public readonly string $value,
+        public readonly array $tags = [],
+        public readonly array $trace = [],
     ) {
     }
 }

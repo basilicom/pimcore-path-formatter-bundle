@@ -20,6 +20,8 @@ string.
   *Formatter* field of a relation field, and Pimcore persists that string in the class
   definition PHP/JSON. Renaming or moving the class silently breaks every project that
   uses it. The `DependencyInjection` namespace is historical and wrong — leave it.
+  The short alias `@basilicom_path_formatter` (in `services.yaml`) is persisted the same
+  way and must stay public and stable too.
 - **Never return `null` entries from `formatPath()`.** Pimcore Studio's `FormatedPath`
   DTO types the path as `int|string`; a `null` becomes a `TypeError` in
   `/pimcore-studio/api/data-objects/format-path`. Every target must get a string, worst
