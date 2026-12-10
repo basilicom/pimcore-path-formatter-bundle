@@ -280,8 +280,12 @@ To apply the formatter to a field:
 
 1. Open your **Class Definition**.
 2. Select a relation field (e.g., Many-to-Many Relation).
-3. In the **Formatter** input field, enter the service ID:
-   `@Basilicom\PathFormatterBundle\DependencyInjection\BasilicomPathFormatter`
+3. In the **Formatter Service / Class** input field, enter the service ID:
+   `@basilicom_path_formatter`
+
+The leading `@` is required — without it Pimcore treats the value as a class name.
+The long form `@Basilicom\PathFormatterBundle\DependencyInjection\BasilicomPathFormatter` keeps
+working, so existing class definitions don't need to change.
 
 -------
 

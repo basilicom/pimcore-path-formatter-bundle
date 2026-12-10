@@ -48,4 +48,25 @@ class ServiceWiringTest extends TestCase
         $this->assertInstanceOf(PatternRenderer::class, $container->get(PatternRenderer::class));
         $this->assertInstanceOf(DebugPathFormatterCommand::class, $container->get(DebugPathFormatterCommand::class));
     }
+
+    #[Test]
+    public function theShortAliasIsPublicAndResolvesToTheFormatter(): void
+    {
+        // prepare
+        $container = new ContainerBuilder();
+        $container->setDefinition(LocaleServiceInterface::class, new Definition(LocaleService::class));
+        $container->setDefinition(TranslatorInterface::class, new Definition(Translator::class, ['de']));
+        $container->setDefinition(LoggerInterface::class, new Definition(NullLogger::class));
+
+        (new BasilicomPathFormatterExtension())->load([[]], $container);
+
+        // test
+        $container->compile();
+
+        // verify
+        $this->assertSame(
+            $container->get(BasilicomPathFormatter::class),
+            $container->get('basilicom_path_formatter')
+        );
+    }
 }
